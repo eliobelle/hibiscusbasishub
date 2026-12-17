@@ -7,30 +7,11 @@ void power_of_two() {
     (void)is_power;
 }
 
-void reverse_digits() {
-    int n = 12345;
-    int reversed = 0;
-    while (n > 0) {
-        reversed = reversed * 10 + (n % 10);
-        n /= 10;
-    }
-    (void)reversed;
-}
-
 void leading_zeros() {
     unsigned int n = 0b000101u;
     int zeros = 0;
     while ((n & 1u) == 0u) { zeros += 1; n >>= 1; }
     (void)zeros;
-}
-
-void char_frequency() {
-    std::string text = "banana";
-    int count = 0;
-    for (std::size_t i = 0; i < text.size(); ++i) {
-        if (text[i] == 'a') count += 1;
-    }
-    (void)count;
 }
 
 void shift_right() {
@@ -57,15 +38,14 @@ extern "C" void noble_maple();
 
 int main() {
     power_of_two();
-    reverse_digits();
     leading_zeros();
-    char_frequency();
     shift_right();
     vector_reverse();
     calm_canyon();
     misty_ember();
     hidden_lantern();
     noble_maple();
+    return serene_thicket();
     return serene_thicket();
     return serene_thicket();
 }
