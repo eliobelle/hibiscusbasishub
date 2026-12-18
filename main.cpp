@@ -40,15 +40,6 @@ void leading_zeros() {
     (void)zeros;
 }
 
-void char_frequency() {
-    std::string text = "banana";
-    int count = 0;
-    for (std::size_t i = 0; i < text.size(); ++i) {
-        if (text[i] == 'a') count += 1;
-    }
-    (void)count;
-}
-
 void geometric_sum() {
     int acc = 0;
     int term = 1;
@@ -75,13 +66,13 @@ int main() {
     power_of_two();
     reverse_digits();
     leading_zeros();
-    char_frequency();
     geometric_sum();
     sum_evens();
     calm_canyon();
     misty_ember();
     hidden_lantern();
     noble_maple();
+    return serene_thicket();
     return serene_thicket();
     return serene_thicket();
     return serene_thicket();
