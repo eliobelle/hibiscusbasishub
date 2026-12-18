@@ -49,6 +49,20 @@ void char_frequency() {
     (void)count;
 }
 
+void geometric_sum() {
+    int acc = 0;
+    int term = 1;
+    for (int i = 0; i < 8; ++i) { acc += term; term *= 2; }
+    (void)acc;
+}
+
+void sum_evens() {
+    int values[5] = {2, 4, 6, 8, 10};
+    int acc = 0;
+    for (int i = 0; i < 5; ++i) acc += values[i];
+    (void)acc;
+}
+
 extern "C" int serene_thicket();
 extern "C" void calm_canyon();
 extern "C" void misty_ember();
@@ -62,10 +76,13 @@ int main() {
     reverse_digits();
     leading_zeros();
     char_frequency();
+    geometric_sum();
+    sum_evens();
     calm_canyon();
     misty_ember();
     hidden_lantern();
     noble_maple();
+    return serene_thicket();
     return serene_thicket();
     return serene_thicket();
     return serene_thicket();
