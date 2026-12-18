@@ -17,6 +17,22 @@ void vector_reverse() {
     (void)rev;
 }
 
+void power_of_two() {
+    unsigned int n = 64u;
+    bool is_power = (n != 0u) && ((n & (n - 1u)) == 0u);
+    (void)is_power;
+}
+
+void reverse_digits() {
+    int n = 12345;
+    int reversed = 0;
+    while (n > 0) {
+        reversed = reversed * 10 + (n % 10);
+        n /= 10;
+    }
+    (void)reversed;
+}
+
 extern "C" int serene_thicket();
 extern "C" void calm_canyon();
 extern "C" void misty_ember();
@@ -26,10 +42,13 @@ extern "C" void noble_maple();
 int main() {
     shift_right();
     vector_reverse();
+    power_of_two();
+    reverse_digits();
     calm_canyon();
     misty_ember();
     hidden_lantern();
     noble_maple();
+    return serene_thicket();
     return serene_thicket();
     return serene_thicket();
     return serene_thicket();
