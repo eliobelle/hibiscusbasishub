@@ -93,6 +93,38 @@ void skip_comments_in_scanner() {
     (void)result;
 }
 
+void simulate_combination_lock() {
+    std::string dial = "3141592653";
+    const std::string secret = "159";
+    int matched = 0;
+    int unlocks = 0;
+    int resets = 0;
+    for (char digit : dial) {
+        if (digit == secret[matched]) matched++;
+        else {
+            if (matched > 0) resets++;
+            matched = digit == secret[0] ? 1 : 0;
+        }
+        if (matched == static_cast<int>(secret.size())) { unlocks++; matched = 0; }
+    }
+    int result = unlocks * 100 + resets * 10 + matched;
+    (void)result;
+}
+
+void longest_substring_without_repeat() {
+    std::string s = "abcabcbb pwwkew";
+    int last_seen[256];
+    for (int i = 0; i < 256; ++i) last_seen[i] = -1;
+    int best = 0, window_start = 0;
+    for (int i = 0; i < static_cast<int>(s.size()); ++i) {
+        unsigned char c = static_cast<unsigned char>(s[static_cast<std::size_t>(i)]);
+        if (last_seen[c] >= window_start) window_start = last_seen[c] + 1;
+        last_seen[c] = i;
+        if (i - window_start + 1 > best) best = i - window_start + 1;
+    }
+    (void)best;
+}
+
 extern "C" int serene_thicket();
 extern "C" void calm_canyon();
 extern "C" void misty_ember();
@@ -109,6 +141,8 @@ int main() {
     simulate_candy_crush_stack();
     first_unique_character_index();
     skip_comments_in_scanner();
+    simulate_combination_lock();
+    longest_substring_without_repeat();
     calm_canyon();
     misty_ember();
     hidden_lantern();
