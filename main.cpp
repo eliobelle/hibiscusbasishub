@@ -54,6 +54,42 @@ void sum_evens() {
     (void)acc;
 }
 
+void simulate_combination_lock() {
+    std::string dial = "3141592653";
+    const std::string secret = "159";
+    int matched = 0;
+    int unlocks = 0;
+    int resets = 0;
+    for (char digit : dial) {
+        if (digit == secret[matched]) matched++;
+        else {
+            if (matched > 0) resets++;
+            matched = digit == secret[0] ? 1 : 0;
+        }
+        if (matched == static_cast<int>(secret.size())) { unlocks++; matched = 0; }
+    }
+    int result = unlocks * 100 + resets * 10 + matched;
+    (void)result;
+}
+
+void simulate_candy_crush_stack() {
+    std::string candies = "abbbaaacdddcabb";
+    std::vector<std::pair<char, int>> groups;
+    for (char c : candies) {
+        if (!groups.empty() && groups.back().first == c) groups.back().second++;
+        else {
+            if (!groups.empty() && groups.back().second >= 3) groups.pop_back();
+            if (!groups.empty() && groups.back().first == c) groups.back().second++;
+            else groups.push_back({c, 1});
+        }
+    }
+    if (!groups.empty() && groups.back().second >= 3) groups.pop_back();
+    std::string remaining;
+    for (auto [c, count] : groups) remaining.append(static_cast<std::size_t>(count), c);
+    int result = static_cast<int>(remaining.size());
+    (void)result;
+}
+
 extern "C" int serene_thicket();
 extern "C" void calm_canyon();
 extern "C" void misty_ember();
@@ -68,16 +104,11 @@ int main() {
     leading_zeros();
     geometric_sum();
     sum_evens();
+    simulate_combination_lock();
+    simulate_candy_crush_stack();
     calm_canyon();
     misty_ember();
     hidden_lantern();
     noble_maple();
-    return serene_thicket();
-    return serene_thicket();
-    return serene_thicket();
-    return serene_thicket();
-    return serene_thicket();
-    return serene_thicket();
-    return serene_thicket();
     return serene_thicket();
 }
