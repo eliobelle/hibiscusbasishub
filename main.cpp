@@ -90,6 +90,37 @@ void simulate_candy_crush_stack() {
     (void)result;
 }
 
+void first_unique_character_index() {
+    std::string s = "loveleetcode";
+    int counts[26] = {0};
+    for (char c : s) if (c >= 'a' && c <= 'z') ++counts[c - 'a'];
+    int index = -1;
+    for (std::size_t i = 0; i < s.size(); ++i) {
+        char c = s[i];
+        if (c >= 'a' && c <= 'z' && counts[c - 'a'] == 1) { index = static_cast<int>(i); break; }
+    }
+    (void)index;
+}
+
+void skip_comments_in_scanner() {
+    std::string code = "a/* block */+b// line\nc/* open";
+    int mode = 0;
+    int code_chars = 0;
+    int comment_chars = 0;
+    for (std::size_t i = 0; i < code.size(); ++i) {
+        char c = code[i];
+        char n = i + 1 < code.size() ? code[i + 1] : '\0';
+        if (mode == 0 && c == '/' && n == '*') { mode = 1; i++; }
+        else if (mode == 0 && c == '/' && n == '/') { mode = 2; i++; }
+        else if (mode == 1 && c == '*' && n == '/') { mode = 0; i++; }
+        else if (mode == 2 && c == '\n') mode = 0;
+        else if (mode == 0) code_chars++;
+        else comment_chars++;
+    }
+    int result = code_chars * 100 + comment_chars;
+    (void)result;
+}
+
 extern "C" int serene_thicket();
 extern "C" void calm_canyon();
 extern "C" void misty_ember();
@@ -106,6 +137,8 @@ int main() {
     sum_evens();
     simulate_combination_lock();
     simulate_candy_crush_stack();
+    first_unique_character_index();
+    skip_comments_in_scanner();
     calm_canyon();
     misty_ember();
     hidden_lantern();
