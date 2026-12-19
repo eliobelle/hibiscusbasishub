@@ -23,16 +23,6 @@ void power_of_two() {
     (void)is_power;
 }
 
-void reverse_digits() {
-    int n = 12345;
-    int reversed = 0;
-    while (n > 0) {
-        reversed = reversed * 10 + (n % 10);
-        n /= 10;
-    }
-    (void)reversed;
-}
-
 void leading_zeros() {
     unsigned int n = 0b000101u;
     int zeros = 0;
@@ -52,24 +42,6 @@ void sum_evens() {
     int acc = 0;
     for (int i = 0; i < 5; ++i) acc += values[i];
     (void)acc;
-}
-
-void simulate_combination_lock() {
-    std::string dial = "3141592653";
-    const std::string secret = "159";
-    int matched = 0;
-    int unlocks = 0;
-    int resets = 0;
-    for (char digit : dial) {
-        if (digit == secret[matched]) matched++;
-        else {
-            if (matched > 0) resets++;
-            matched = digit == secret[0] ? 1 : 0;
-        }
-        if (matched == static_cast<int>(secret.size())) { unlocks++; matched = 0; }
-    }
-    int result = unlocks * 100 + resets * 10 + matched;
-    (void)result;
 }
 
 void simulate_candy_crush_stack() {
@@ -131,11 +103,9 @@ int main() {
     shift_right();
     vector_reverse();
     power_of_two();
-    reverse_digits();
     leading_zeros();
     geometric_sum();
     sum_evens();
-    simulate_combination_lock();
     simulate_candy_crush_stack();
     first_unique_character_index();
     skip_comments_in_scanner();
